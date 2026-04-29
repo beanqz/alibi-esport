@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esports Announcement Invitation</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Display', sans-serif;
+    background:black;
+    color:white;
+}
+
+/* TITLE STYLE (MAIN HEADER) */
+.title, h1{
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color:#00ffcc;
+    text-shadow:
+        0 0 10px #00ffcc,
+        0 0 25px #0066ff;
+}
+
+/* SUB TEXT */
+.sub, p{
+    font-family: 'Display', sans-serif;
+    font-size: 15px;
+    color:#bbb;
+}
+
+/* GLITCH TEXT ENHANCED */
+.glitch{
+    font-family: 'Orbitron', sans-serif;
+    position:relative;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color:#00ffcc;
+    text-shadow:0 0 15px #00ffcc;
+}
+
+.glitch:before,
+.glitch:after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    overflow-x:hidden;   /* hanya lock horizontal */
+    overflow-y:auto;     /* 🔥 aktifkan scroll vertikal */
+}
+
+.glitch:before{
+    color:#ff00ff;
+    animation:glitch1 0.25s infinite;
+}
+
+.glitch:after{
+    color:#00ffff;
+    animation:glitch2 0.25s infinite;
+}
+
+@keyframes glitch1{
+    0%{transform:translate(2px,0);}
+    50%{transform:translate(-2px,1px);}
+    100%{transform:translate(2px,-1px);}
+}
+
+@keyframes glitch2{
+    0%{transform:translate(-2px,0);}
+    50%{transform:translate(2px,-1px);}
+    100%{transform:translate(-2px,1px);}
+}
+
+/* BUTTON TEXT */
+.btn{
+    font-family:'Orbitron', sans-serif;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+/* BACKGROUND IMAGE LAYER */
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://ik.imagekit.io/beanqz/kull.png");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35);
+    z-index: -2;
+}
+
+/* CYBER OVERLAY */
+.overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at top, rgba(0,255,204,0.15), rgba(0,0,0,0.9));
+    z-index:-1;
+}
+
+/* GLASS CARD */
+.card {
+    max-width: 780px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+    line-height: 1.7;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.title {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.highlight {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+/* BADGE */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 5px;
+    border: 1px solid #ff0000;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #ff0000;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 10px 18px;
+    margin: 6px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.accept { background: #09ff00; }
+.decline { background: #ff0000; color: white; }
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* NOTIF */
+.notif {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff0000;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 10px;
+    display: none;
+}
+
+/* BG SWITCH BUTTON */
+.switcher {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.switcher button {
+    padding: 8px 12px;
+    border: none;
+    background: #ff0000;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+
+    <div class="center" id="stage">
+
+        <img src="https://ik.imagekit.io/beanqz/redflux%20color.png" class="logo">
+
+        <h1 class="glitch" data-text="REDFLUX ESPORTS">REDFLUX ESPORTS</h1>
+
+        <p class="sub">SYSTEM LOADING...</p>
+
+        <div class="bar">
+            <div id="progress"></div>
+        </div>
+
+        <p id="percent">0%</p>
+
+        <h2 id="enter">ENTER</h2>
+
+    </div>
+
+</div>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    font-family:Display;
+    overflow-x:hidden;   /* hanya lock horizontal */
+    overflow-y:auto;     /* 🔥 aktifkan scroll vertikal */
+}
+
+/* LOADING FULL SCREEN */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+}
+
+/* CENTER CONTENT */
+.center{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    z-index:2;
+    position:relative;
+}
+
+/* SCANLINE OVERLAY */
+.scanline{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,255,204,0.05),
+        rgba(0,255,204,0.05) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    animation: move 6s linear infinite;
+    z-index:1;
+}
+
+
+@keyframes move{
+    from{transform:translateY(0);}
+    to{transform:translateY(100px);}
+}
+
+/* LOGO */
+
+
+/* TEXT */
+.glitch{
+    color:#ff0000;
+    font-size:32px;
+    margin:10px 0;
+    text-shadow:0 0 10px #ff0000;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);box-shadow:0 0 10px #ff0000;}
+    50%{transform:scale(1.05);box-shadow:0 0 30px #ff0000;}
+    100%{transform:scale(1);}
+}
+
+/* GLITCH TEXT */
+.glitch{
+    color:#ff0000;
+    font-size:32px;
+    position:relative;
+    margin-top:20px;
+    text-shadow:0 0 10px #ff0000;
+}
+
+.glitch:before,
+.glitch:after{
+    content:attr(data-text);
+    position:absolute;
+    left:0;
+    top:0;
+    opacity:0.8;
+}
+
+.glitch:before{
+    color:#ff00ff;
+    animation:gl1 0.3s infinite;
+}
+
+.glitch:after{
+    color:#00ffff;
+    animation:gl2 0.3s infinite;
+}
+
+@keyframes gl1{
+    0%{transform:translate(2px,0);}
+    50%{transform:translate(-2px,1px);}
+    100%{transform:translate(2px,-1px);}
+}
+
+@keyframes gl2{
+    0%{transform:translate(-2px,0);}
+    50%{transform:translate(2px,-1px);}
+    100%{transform:translate(-2px,1px);}
+}
+
+/* BAR */
+.bar{
+    width:300px;
+    height:8px;
+    border:1px solid #ff0000;
+    margin-top:20px;
+}
+
+#progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#ff0000,#0066ff);
+}
+
+/* ENTER TEXT */
+#enter{
+    opacity:0;
+    color:#ff0000;
+    margin-top:20px;
+    text-shadow:0 0 20px #ff0000;
+    transition:1s;
+}
+
+/* SUB */
+.sub{
+    color:#aaa;
+    font-size:12px;
+}
+
+.center{
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0px);}
+}
+
+</style>
+
+<style>
+/* CAMERA STAGE */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    overflow-x:hidden;   /* hanya lock horizontal */
+    overflow-y:auto;     /* 🔥 aktifkan scroll vertikal */
+}
+
+/* CENTER GROUP */
+.center{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    z-index:2;
+    transition: transform 2.5s ease, opacity 2s ease;
+}
+
+/* LOGO ZOOM EFFECT */
+.logo{
+    width:120px;
+    box-shadow:0 0 25px #ff0000;
+    transition: transform 2.5s ease, box-shadow 2.5s ease;
+}
+
+/* ACTIVE ZOOM STATE */
+.zoom .center{
+    transform: scale(3) translateY(-20px);
+    opacity: 0;
+}
+
+.zoom .logo{
+    transform: scale(2.5);
+    box-shadow: 0 0 80px #ff0000;
+}
+
+/* FADE OUT SCREEN */
+.fade-out{
+    opacity:0;
+    transition:1.5s;
+}
+</style>
+
+
+
+<script>
+
+
+
+let p = 0;
+let bar = document.getElementById("progress");
+let percent = document.getElementById("percent");
+let enter = document.getElementById("enter");
+
+/* SOUND */
+let audio = new Audio("https://ik.imagekit.io/beanqz/background.mp3");
+audio.play();
+
+/* LOADING */
+let load = setInterval(()=>{
+
+    p++;
+    bar.style.width = p + "%";
+    percent.innerText = p + "%";
+
+    if(p >= 100){
+        clearInterval(load);
+
+        enter.style.opacity = 1;
+
+        setTimeout(()=>{
+            document.getElementById("loading").style.opacity = "0";
+
+            setTimeout(()=>{
+                document.getElementById("loading").style.display = "none";
+            },1000);
+
+        },1200);
+    }
+
+},30);
+
+</script>
+
+
+
+<div id="bg"></div>
+<div class="overlay"></div>
+
+<!-- SWITCH BACKGROUND -->
+
+
+<div class="header">
+
+    <!-- LOGO -->
+    <img src="https://ik.imagekit.io/beanqz/ALIBI%20ESPORT.png" class="logo" alt="Logo Event">
+
+    <!-- TITLE -->
+    <div class="title">ANNOUNCEMENT INVITATION</div>
+
+</div>
+
+<style>
+.logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 60%;
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 25px #ff0000;
+    margin-bottom: 16px;
+    object-fit: cover;
+}
+
+.header {
+    text-align: center;
+    padding-top: 40px;
+}
+</style>
+
+<div class="card">
+
+    <p><span class="highlight">TO :</span> ALIBI ESPORT</p>
+
+    <p>Assalamu’alaikum warahmatullahi wabarakatuh<br>
+    Salam sejahtera,</p>
+
+    <p>
+        Selamat! telah terpilih sebagai salah satu <b>Team Invited</b>
+        pada event FunDay <span class="highlight">REDFLUX ESPORTS</span>.
+    </p>
+
+    <hr>
+
+    <p>
+        Dengan ini, kami dari keluarga besar REDFLUX ESPORTS mengundang partisipasi tim Anda untuk turut memeriahkan acara tersebut, yang akan diselenggarakan pada:
+    </p>
+
+    <p>
+        📅 <b>1 MEI 2026</b><br>
+        🎮 <b>Fun Match Only</b><br>
+        💰 <b>Prize Pool: Rp 500.000</b>
+    </p>
+
+    <div>
+        <span class="badge">REDFLUX FAMS</span>
+        <span class="badge">PUBG MOBILE</span>
+        <span class="badge">PRO LEAGUE</span>
+    </div>
+
+    <hr>
+
+    <p>
+        Kami sangat berharap kesediaan tim Anda untuk segera memberikan konfirmasi, baik dapat berpartisipasi maupun tidak, guna membantu kelancaran persiapan event. Wassalamu’alaikum warahmatullahi wabarakatuh
+    </p>
+    <p>
+        Hormat kami,<br>
+        <span class="highlight">BangGHIDO</span><br>
+        Owner & Founder REDFLUX ESPORTS
+    </p>
+
+    <div style="text-align:center;">
+        <button class="btn accept" onclick="accept()">ACCEPT</button>
+        <button class="btn decline" onclick="decline()">DECLINE</button>
+    </div>
+
+</div>
+
+<div class="notif" id="notif"></div>
+
+
+<script>
+
+/* NOTIF */
+function show(text){
+    let n = document.getElementById("notif");
+    n.innerText = text;
+    n.style.display = "block";
+    document.getElementById("sound").play();
+
+    setTimeout(()=>n.style.display="none",3000);
+}
+
+function accept(){
+
+
+    // 🔗 LINK TUJUAN (GANTI SESUAI KEBUTUHAN)
+    let link = "https://chat.whatsapp.com/Knftb02sezoHxC66Lw0ftk?mode=gi_t";
+
+    // ⏱ delay biar notif dulu muncul
+    setTimeout(()=>{
+        window.location.href = "https://chat.whatsapp.com/Knftb02sezoHxC66Lw0ftk?mode=gi_t";
+    }, 0);
+
+}
+
+function decline(){
+    show("Invitation Declined ❌");
+}
+
+/* BACKGROUND SWITCH */
+let backgrounds = [
+ "https://images.unsplash.com/photo-1542751371-adc38448a05e",
+ "https://images.unsplash.com/photo-1606813907291-d86efa9b94db",
+ "https://images.unsplash.com/photo-1511512578047-dfb367046420"
+];
+
+let i = 0;
+
+function changeBG(){
+    i = (i + 1) % backgrounds.length;
+    document.getElementById("bg").style.backgroundImage =
+    `url('${backgrounds[i]}')`;
+}
+
+</script>
+
+</body>
+</html>
